@@ -1,0 +1,11 @@
+# Chạy trên máy dev: ./gradlew bootRun --args='--spring.profiles.active=local'
+app:
+  security:
+    # máy dev chạy http nên cookie không đặt Secure
+    cookie-secure: false
+
+logging:
+  level:
+    # in câu SQL Hibernate sinh ra, xem được N+1. Giá trị tham số (org.hibernate.orm.jdbc.bind:
+    # trace) không bật sẵn vì in cả hash mật khẩu, token ra log; cần thì bật tạm rồi tắt
+    org.hibernate.SQL: debug

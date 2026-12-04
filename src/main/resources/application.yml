@@ -1,0 +1,78 @@
+spring:
+  application:
+    name: training-api
+  config:
+    import:
+      # biến môi trường từ file .env cùng thư mục (chép từ .env.example)
+      - optional:file:.env[.properties]
+      # cấu hình thêm của bài học từng giai đoạn (Redis, Kafka...), không có thì bỏ qua
+      - optional:classpath:config/lesson-gd2.yml
+      - optional:classpath:config/lesson-gd3.yml
+      - optional:classpath:config/lesson-gd4.yml
+      - optional:classpath:config/lesson-gd5.yml
+  datasource:
+    url: ${APP_DB_URL:}
+    username: ${APP_DB_USERNAME:}
+    password: ${APP_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      transaction-isolation: TRANSACTION_READ_COMMITTED
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+        default_batch_fetch_size: 100
+        id:
+          db_structure_naming_strategy: vn.training.common.base.TableSequenceNamingStrategy
+  flyway:
+    locations: classpath:db/migration
+    # sai tên file (V4_x.sql thiếu 1 dấu _) thì báo lỗi lúc khởi động, không lặng lẽ bỏ qua
+    validate-migration-naming: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+      fail-on-numbers-for-enums: true
+    serialization:
+      write-dates-as-timestamps: false
+  messages:
+    # messages: câu chung; i18n/gdN/messages: câu lỗi của bài học giai đoạn N (base để file rỗng)
+    basename: messages,i18n/gd2/messages,i18n/gd3/messages,i18n/gd4/messages,i18n/gd5/messages
+    encoding: UTF-8
+    fallback-to-system-locale: false
+  web:
+    locale: vi
+    locale-resolver: accept-header
+
+server:
+  port: ${APP_SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  security:
+    cookie-secure: true
+    cors-allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:}
+    jwt:
+      secret: ${APP_JWT_SECRET:}
+      issuer: training-api
+      access-token-ttl: 15m
+      refresh-token-ttl: 7d
+  bootstrap-admin:
+    username: ${APP_ADMIN_USERNAME:admin}
+    password: ${APP_ADMIN_PASSWORD:}
+
+logging:
+  pattern:
+    level: "%5p [%X{requestId:-}]"

@@ -1,0 +1,29 @@
+# Gradle: đồ sinh ra, dựng lại được
+.gradle/
+build/
+out/
+.kotlin/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+.factorypath
+bin/
+
+# hệ điều hành
+.DS_Store
+Thumbs.db
+
+# log khi chạy trên máy
+logs/
+*.log
+
+# bí mật chỉ đến từ biến môi trường: chỉ .env.example vào repo
+.env
+.env.*
+!.env.example

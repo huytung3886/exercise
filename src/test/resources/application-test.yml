@@ -1,0 +1,17 @@
+spring:
+  config:
+    # cấu hình test riêng của từng giai đoạn, giai đoạn 0 không có
+    import:
+      - optional:classpath:config/lesson-gd2-test.yml
+      - optional:classpath:config/lesson-gd3-test.yml
+      - optional:classpath:config/lesson-gd4-test.yml
+      - optional:classpath:config/lesson-gd5-test.yml
+
+app:
+  security:
+    cookie-secure: false
+    jwt:
+      # khoá ngẫu nhiên mỗi lần chạy test
+      secret: ${random.uuid}${random.uuid}
+  bootstrap-admin:
+    password: ""
